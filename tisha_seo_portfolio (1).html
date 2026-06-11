@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tisha Singh – SEO Specialist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0A0F2C;
+      --navy2:  #111827;
+      --teal:   #00C9B1;
+      --teal2:  #00A896;
+      --white:  #F7F5F0;
+      --slate:  #8892A4;
+      --card:   #141B35;
+      --border: rgba(0,201,177,0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 60px;
+      background: rgba(10,15,44,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.1rem;
+      color: var(--teal); letter-spacing: 0.04em;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--slate);
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      padding: 120px 24px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(0,201,177,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,201,177,0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    .hero-glow {
+      position: absolute; width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,201,177,0.12) 0%, transparent 70%);
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      z-index: 0;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 780px; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--teal); font-weight: 600;
+      border: 1px solid var(--border);
+      padding: 6px 16px; border-radius: 100px; margin-bottom: 28px;
+    }
+    .hero-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 700; line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .hero-name span { color: var(--teal); }
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 500; color: var(--slate);
+      margin-bottom: 32px;
+    }
+
+    /* Search bar signature element */
+    .search-bar {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 20px;
+      max-width: 560px; margin: 0 auto 44px;
+      transition: border-color 0.3s;
+    }
+    .search-bar:hover { border-color: var(--teal); }
+    .search-icon { color: var(--teal); font-size: 1.1rem; flex-shrink: 0; }
+    .search-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem; color: var(--white); flex: 1; text-align: left;
+      min-height: 1.4em;
+    }
+    .cursor {
+      display: inline-block; width: 2px; height: 1em;
+      background: var(--teal); margin-left: 2px; vertical-align: middle;
+      animation: blink 0.9s step-end infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--teal); color: var(--navy);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 0.9rem; letter-spacing: 0.04em;
+      padding: 14px 32px; border-radius: 8px; border: none;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--teal2); transform: translateY(-2px); }
+    .btn-ghost {
+      background: transparent; color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600; font-size: 0.9rem; letter-spacing: 0.04em;
+      padding: 13px 32px; border-radius: 8px;
+      border: 1.5px solid var(--border); cursor: pointer; text-decoration: none;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .btn-ghost:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      display: flex; justify-content: center; gap: 0;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+    }
+    .stat-item {
+      flex: 1; min-width: 160px; max-width: 260px;
+      padding: 32px 28px; text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2rem; font-weight: 700; color: var(--teal);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--slate); margin-top: 6px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    /* ── SECTIONS ── */
+    section { padding: 90px 60px; max-width: 1100px; margin: 0 auto; }
+    .section-eyebrow {
+      font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--teal); font-weight: 600; margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700; line-height: 1.15; color: var(--white);
+      margin-bottom: 48px;
+    }
+    .section-divider {
+      border: none; border-top: 1px solid var(--border);
+      max-width: 1100px; margin: 0 auto;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+    .about-text p { color: var(--slate); line-height: 1.8; margin-bottom: 20px; }
+    .about-text p strong { color: var(--white); }
+    .about-highlights { display: flex; flex-direction: column; gap: 16px; }
+    .highlight-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px 24px;
+      display: flex; align-items: flex-start; gap: 16px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .highlight-card:hover { border-color: var(--teal); transform: translateX(4px); }
+    .highlight-icon {
+      width: 40px; height: 40px; border-radius: 8px;
+      background: rgba(0,201,177,0.12); display: flex;
+      align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0; color: var(--teal);
+    }
+    .highlight-text h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem; font-weight: 600; color: var(--white); margin-bottom: 4px;
+    }
+    .highlight-text p { font-size: 0.82rem; color: var(--slate); }
+
+    /* ── SERVICES ── */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .service-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 28px 26px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .service-card:hover { border-color: var(--teal); transform: translateY(-4px); }
+    .service-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem; font-weight: 700;
+      color: var(--teal); letter-spacing: 0.18em;
+      margin-bottom: 16px;
+    }
+    .service-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--white);
+      margin-bottom: 10px;
+    }
+    .service-card p { font-size: 0.85rem; color: var(--slate); line-height: 1.7; }
+
+    /* ── EXPERIENCE ── */
+    .exp-block {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 36px 40px; margin-bottom: 28px;
+    }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; flex-wrap: wrap; gap: 8px; }
+    .exp-company {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem; font-weight: 700; color: var(--white);
+    }
+    .exp-badge {
+      background: rgba(0,201,177,0.12); color: var(--teal);
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+      padding: 5px 14px; border-radius: 100px; border: 1px solid var(--border);
+    }
+    .exp-role { font-size: 0.88rem; color: var(--slate); margin-bottom: 20px; }
+    .exp-achievements { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .exp-achievements li {
+      font-size: 0.88rem; color: var(--slate); padding-left: 20px; position: relative; line-height: 1.65;
+    }
+    .exp-achievements li::before {
+      content: ""; position: absolute; left: 0; top: 8px;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--teal);
+    }
+    .exp-achievements li strong { color: var(--white); }
+
+    .metrics-row { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 24px; }
+    .metric-pill {
+      background: rgba(0,201,177,0.08);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 18px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .metric-pill span { font-size: 1.3rem; font-weight: 700; color: var(--teal); display: block; line-height: 1.1; }
+    .metric-pill small { font-size: 0.72rem; color: var(--slate); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* ── SKILLS ── */
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .skill-group h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem; text-transform: uppercase;
+      letter-spacing: 0.16em; color: var(--teal);
+      margin-bottom: 16px;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-tag {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--white); font-size: 0.82rem;
+      padding: 7px 16px; border-radius: 6px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .skill-tag:hover { border-color: var(--teal); color: var(--teal); }
+
+    /* ── EDUCATION / CERTS ── */
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .edu-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px 26px;
+    }
+    .edu-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem; font-weight: 700; color: var(--white); margin-bottom: 6px;
+    }
+    .edu-card p { font-size: 0.82rem; color: var(--slate); line-height: 1.6; }
+    .edu-card .edu-badge {
+      display: inline-block; margin-top: 10px;
+      background: rgba(0,201,177,0.1); color: var(--teal);
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+      padding: 4px 12px; border-radius: 100px;
+    }
+
+    .cert-list { display: flex; flex-direction: column; gap: 14px; }
+    .cert-item {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 16px 20px;
+      transition: border-color 0.2s;
+    }
+    .cert-item:hover { border-color: var(--teal); }
+    .cert-icon { font-size: 1.2rem; }
+    .cert-item h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem; font-weight: 600; color: var(--white); margin-bottom: 2px;
+    }
+    .cert-item p { font-size: 0.78rem; color: var(--slate); }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 60px; text-align: center;
+    }
+    .contact-section .section-title { margin-bottom: 16px; }
+    .contact-section p { color: var(--slate); margin-bottom: 40px; max-width: 500px; margin-left: auto; margin-right: auto; }
+    .contact-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .contact-link {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--navy); border: 1.5px solid var(--border);
+      color: var(--white); text-decoration: none;
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.88rem; font-weight: 600;
+      padding: 13px 26px; border-radius: 10px;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+    .contact-link:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 28px;
+      font-size: 0.75rem; color: var(--slate);
+    }
+    footer span { color: var(--teal); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      section { padding: 64px 24px; }
+      .about-grid,
+      .skills-grid,
+      .edu-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .exp-block { padding: 24px 20px; }
+      .contact-section { padding: 60px 24px; }
+    }
+    @media (max-width: 540px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .stats-strip { flex-direction: column; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+      .cursor { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">TS / SEO</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Available for Remote & Hybrid Roles</div>
+    <h1 class="hero-name">Tisha <span>Singh</span></h1>
+    <p class="hero-title">SEO Specialist &amp; Data-Driven Growth Analyst</p>
+    <div class="search-bar" aria-label="Animated search bar">
+      <span class="search-icon">🔍</span>
+      <div class="search-text" id="typewriter"><span class="cursor"></span></div>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Hire Me</a>
+      <a href="#experience" class="btn-ghost">View Experience</a>
+    </div>
+  </div>
+</header>
+
+<!-- STATS STRIP -->
+<div class="stats-strip" role="region" aria-label="Key metrics">
+  <div class="stat-item reveal">
+    <div class="stat-num">2,000+</div>
+    <div class="stat-label">Records Processed Monthly</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">98%</div>
+    <div class="stat-label">Quality Score</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">20%</div>
+    <div class="stat-label">TAT Improvement</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">95%+</div>
+    <div class="stat-label">Data Accuracy</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-eyebrow">About Me</div>
+  <h2 class="section-title">Data meets<br>Discovery.</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm <strong>Tisha Singh</strong> — a B.Sc. Computer Science graduate with a strong foundation in data, analytics, and process optimization. Currently working as a Process Executive at <strong>Cognizant Technology Solutions</strong>, I apply analytical thinking and structured workflows to drive measurable results.</p>
+      <p>My background in <strong>Python, SQL, CRM tools, and data science</strong> positions me uniquely for SEO — I understand search not just as a marketing discipline but as a data problem. I'm passionate about leveraging technical skills to improve visibility, rank, and organic growth for brands.</p>
+      <p>Based in <strong>Noida, India</strong> and open to remote and hybrid opportunities worldwide.</p>
+    </div>
+    <div class="about-highlights reveal">
+      <div class="highlight-card">
+        <div class="highlight-icon">📊</div>
+        <div class="highlight-text">
+          <h4>Data-Driven Mindset</h4>
+          <p>Trained in Data Science and Machine Learning; applies analytical rigor to every SEO decision.</p>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">💻</div>
+        <div class="highlight-text">
+          <h4>Technical Foundation</h4>
+          <p>Proficient in Python, SQL, and Google Workspace — ready to automate audits and reporting.</p>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">🎓</div>
+        <div class="highlight-text">
+          <h4>Top 10% Graduate</h4>
+          <p>B.Sc. Computer Science, IIMT University — graduated in the top 10% of the batch.</p>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">🌐</div>
+        <div class="highlight-text">
+          <h4>Process Excellence</h4>
+          <p>Proven track record of reducing errors by 10% and improving turnaround times by 20%.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-eyebrow">What I Offer</div>
+  <h2 class="section-title">SEO Services</h2>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <h3>Keyword Research &amp; Strategy</h3>
+      <p>Deep-dive competitor analysis and intent mapping to identify high-value keyword opportunities that align with your business goals.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <h3>On-Page Optimization</h3>
+      <p>Structured audits of meta tags, heading hierarchy, internal linking, and content optimization to maximize page-level relevance.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <h3>Technical SEO Audits</h3>
+      <p>Leveraging Python scripting and crawl data to surface and resolve indexing issues, site speed bottlenecks, and schema gaps.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <h3>SEO Analytics &amp; Reporting</h3>
+      <p>Custom dashboards in Google Sheets and Data Studio that translate raw search data into actionable insights and weekly reports.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">05</div>
+      <h3>Content SEO Strategy</h3>
+      <p>Developing topic clusters, content calendars, and copy briefs aligned to search intent — ensuring every piece earns its rank.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">06</div>
+      <h3>Local &amp; E-Commerce SEO</h3>
+      <p>Structured data markup, local citation building, and product page optimization for businesses targeting regional and national reach.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-eyebrow">Experience</div>
+  <h2 class="section-title">Where I've<br>Delivered Results.</h2>
+
+  <div class="exp-block reveal">
+    <div class="exp-header">
+      <div class="exp-company">Cognizant Technology Solutions</div>
+      <div class="exp-badge">June 2025 – Present</div>
+    </div>
+    <div class="exp-role">Process Executive · Noida, India</div>
+    <ul class="exp-achievements">
+      <li>Processed healthcare insurance claims ensuring full <strong>HIPAA compliance</strong> and SLA adherence using Genesys CRM software.</li>
+      <li>Handled customer inquiries related to insurance claims, policy information, and documentation requirements across cross-functional teams.</li>
+      <li>Analyzed customer feedback trends and developed targeted response strategies that resolved <strong>1,000+ inquiries monthly</strong> while maintaining service-level agreements.</li>
+      <li>Ensured timely task completion, improving efficiency and cutting turnaround time (TAT) by <strong>20%</strong>.</li>
+      <li>Maintained <strong>95%+ data accuracy</strong> in documentation verification and record management activities.</li>
+      <li>Reduced documentation errors by <strong>10%</strong> through detailed verification and quality control checks.</li>
+    </ul>
+    <div class="metrics-row">
+      <div class="metric-pill"><span>2,000+</span><small>Claims / Month</small></div>
+      <div class="metric-pill"><span>98%</span><small>Quality Score</small></div>
+      <div class="metric-pill"><span>15%</span><small>TAT Reduction</small></div>
+      <div class="metric-pill"><span>10%</span><small>Error Reduction</small></div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-eyebrow">Skills &amp; Tools</div>
+  <h2 class="section-title">My Toolkit</h2>
+  <div class="skills-grid reveal">
+    <div class="skill-group">
+      <h4>SEO &amp; Analytics</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Keyword Research</span>
+        <span class="skill-tag">On-Page SEO</span>
+        <span class="skill-tag">Technical SEO</span>
+        <span class="skill-tag">Content Strategy</span>
+        <span class="skill-tag">Link Building</span>
+        <span class="skill-tag">Search Analytics</span>
+        <span class="skill-tag">Google Search Console</span>
+        <span class="skill-tag">GA4</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Technical &amp; Programming</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Data Science</span>
+        <span class="skill-tag">Machine Learning</span>
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">Cloud Computing</span>
+        <span class="skill-tag">Operating Systems</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Tools &amp; Platforms</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Genesys CRM</span>
+        <span class="skill-tag">Google Sheets</span>
+        <span class="skill-tag">Google Docs</span>
+        <span class="skill-tag">Google Drive</span>
+        <span class="skill-tag">Google Workspace</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Domain Knowledge</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Document Verification</span>
+        <span class="skill-tag">HIPAA Compliance</span>
+        <span class="skill-tag">Claims Processing</span>
+        <span class="skill-tag">Data Accuracy</span>
+        <span class="skill-tag">Process Optimization</span>
+        <span class="skill-tag">Quality Control</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- EDUCATION + CERTS -->
+<section id="education">
+  <div class="section-eyebrow">Education &amp; Certifications</div>
+  <h2 class="section-title">Academic<br>Credentials</h2>
+
+  <div class="edu-grid reveal" style="margin-bottom: 44px;">
+    <div class="edu-card">
+      <h3>B.Sc. Computer Science</h3>
+      <p>IIMT University, Meerut · 2021–2024</p>
+      <p>Coursework: Data Science, Machine Learning, Python, Java</p>
+      <span class="edu-badge">Top 10% of Batch</span>
+    </div>
+    <div class="edu-card">
+      <h3>Senior Secondary (Class XII)</h3>
+      <p>The Avenue Public School, Meerut · 2021</p>
+      <p>CBSE Board</p>
+      <span class="edu-badge">90% Score</span>
+    </div>
+    <div class="edu-card">
+      <h3>Secondary (Class X)</h3>
+      <p>The Avenue Public School, Meerut · 2019</p>
+      <p>CBSE Board</p>
+      <span class="edu-badge">94% Score</span>
+    </div>
+  </div>
+
+  <div class="section-eyebrow" style="margin-bottom: 20px;">Certifications</div>
+  <div class="cert-list reveal">
+    <div class="cert-item">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <h4>Cloud Computing</h4>
+        <p>NPTEL · IIT Kharagpur · Jan – Apr 2023</p>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <h4>Operating System Fundamentals</h4>
+        <p>NPTEL · IIT Kharagpur · Jul – Oct 2023</p>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <h4>Introduction to Operating System</h4>
+        <p>NPTEL · IIT Madras · Jul – Sep 2024</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="section-eyebrow" style="margin-bottom: 12px;">Get In Touch</div>
+  <h2 class="section-title" style="margin-bottom: 16px;">Let's Grow<br>Your Search.</h2>
+  <p>Open to freelance, part-time, or full-time SEO opportunities. Remote and hybrid preferred.</p>
+  <div class="contact-links">
+    <a href="mailto:tishasingh935@gmail.com" class="contact-link">
+      <span>✉️</span> tishasingh935@gmail.com
+    </a>
+    <a href="tel:+916395027320" class="contact-link">
+      <span>📞</span> +91-6395027320
+    </a>
+    <a href="https://linkedin.com/in/tisha-7331a224b" target="_blank" rel="noopener" class="contact-link">
+      <span>🔗</span> LinkedIn Profile
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Tisha Singh</span> · SEO Specialist · Noida, India</p>
+</footer>
+
+<script>
+  // ── Typewriter animation ──
+  const phrases = [
+    "how to rank #1 on Google",
+    "keyword gap analysis tools",
+    "technical SEO audit checklist",
+    "content clustering for SEO",
+    "Python for SEO automation",
+    "increase organic traffic 2025",
+  ];
+  let phraseIdx = 0, charIdx = 0, deleting = false;
+  const el = document.getElementById("typewriter");
+
+  function type() {
+    const phrase = phrases[phraseIdx];
+    if (!deleting) {
+      charIdx++;
+      el.innerHTML = phrase.slice(0, charIdx) + '<span class="cursor"></span>';
+      if (charIdx === phrase.length) {
+        deleting = true;
+        setTimeout(type, 1800);
+        return;
+      }
+    } else {
+      charIdx--;
+      el.innerHTML = phrase.slice(0, charIdx) + '<span class="cursor"></span>';
+      if (charIdx === 0) {
+        deleting = false;
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+      }
+    }
+    setTimeout(type, deleting ? 40 : 72);
+  }
+  type();
+
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
